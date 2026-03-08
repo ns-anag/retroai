@@ -127,6 +127,77 @@ API docs: `http://localhost:8000/docs`
 
 ---
 
+## GitHub Repository
+
+**Repo:** `https://github.com/aloknag/retroai`
+
+All code lives here. Every agent that touches code must work with this repo.
+
+---
+
+## GitHub Workflow (using `gh` CLI)
+
+All agents use the **`gh` CLI** (pre-installed) to interact with GitHub. Do NOT use the GitHub API directly.
+
+### Issues
+
+```bash
+# Create a GitHub issue
+gh issue create --title "feat: add sprint summary card" --body "..." --label "frontend"
+
+# View issue
+gh issue view 42
+
+# Close issue
+gh issue close 42 --comment "Resolved in PR #45"
+```
+
+### Pull Requests
+
+```bash
+# Create a PR (from feature branch)
+gh pr create --title "feat: sprint summary card" --body "..." --base main
+
+# Transition to in-review (request review)
+gh pr edit 45 --add-label "in-review"
+
+# Merge and close
+gh pr merge 45 --squash --delete-branch
+```
+
+### Branching convention
+
+```
+feature/<issue-number>-<short-description>   # e.g. feature/12-sprint-summary-card
+fix/<issue-number>-<short-description>       # e.g. fix/18-loading-state
+```
+
+### Dual-tracker rule
+
+Every piece of work has **two issue trackers in sync**:
+
+| Tracker | Purpose | Who updates |
+|---------|---------|-------------|
+| **Paperclip issue** | Agent task assignment, status, comments, review chain | All agents via Paperclip API |
+| **GitHub issue** | Code-linked record, PR references, external visibility | All agents via `gh` CLI |
+
+When starting work:
+1. Checkout the Paperclip issue → transition to `in_progress`
+2. Create a GitHub issue (if not already exists) and reference it in the Paperclip comment
+3. Create a feature branch from `main`
+
+When submitting for review:
+1. Open a PR on GitHub → link to the GitHub issue
+2. Transition Paperclip issue to `in_review`
+3. Comment on Paperclip issue with PR link
+
+When work is approved and merged:
+1. Merge PR on GitHub
+2. Close GitHub issue
+3. Transition Paperclip issue to `done`
+
+---
+
 ## MCP Servers Available
 
 | Server | Purpose | Used by |
