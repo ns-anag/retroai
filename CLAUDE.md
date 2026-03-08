@@ -206,11 +206,11 @@ When work is approved and merged:
 | **Chrome DevTools MCP** | Browser automation, UI screenshots for evidence | Junior Frontend |
 | **Memory MCP** | Shared knowledge graph across agents | All agents |
 
-Atlassian MCP env vars (set during onboarding):
-- `JIRA_URL` — e.g. `https://your-company.atlassian.net`
-- `JIRA_USERNAME` — your email
-- `JIRA_API_TOKEN` — from Atlassian account settings
-- `CONFLUENCE_URL`, `CONFLUENCE_USERNAME`, `CONFLUENCE_API_TOKEN` (optional)
+Atlassian MCP is configured in `.mcp.json` (gitignored). Connection details:
+- `JIRA_URL` — `https://netskope.atlassian.net/jira`
+- `CONFLUENCE_URL` — `https://netskope.atlassian.net/wiki`
+- `JIRA_USERNAME` / `CONFLUENCE_USERNAME` — `anag@netskope.com`
+- API tokens — set in `.mcp.json` (do not commit)
 
 ---
 
