@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__io_github_ChromeDevTools_chrome-devtools-mcp__fill",
+      "mcp__io_github_ChromeDevTools_chrome-devtools-mcp__take_snapshot",
+      "mcp__io_github_ChromeDevTools_chrome-devtools-mcp__click",
+      "mcp__io_github_ChromeDevTools_chrome-devtools-mcp__navigate_page"
+    ]
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "memory"
+  ]
+}

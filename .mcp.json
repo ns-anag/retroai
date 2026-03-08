@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "memory": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-v",
+        "C:/Users/nagal/Documents/ai_projects/retroai/memory:/data",
+        "-e",
+        "MEMORY_FILE_PATH=/data/memory.json",
+        "mcp/memory"
+      ]
+    }
+  }
+}
