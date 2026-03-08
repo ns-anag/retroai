@@ -36,6 +36,23 @@ This is the north star for the MVP. Everything else comes after.
 
 ---
 
+## Active Sprint (Tracked for MVP)
+
+We are tracking the **RBI Sprint** on the ENG board as the pilot sprint for RetroAI.
+
+| Field | Value |
+|-------|-------|
+| **Board ID** | `14955` |
+| **Board URL** | `https://netskope.atlassian.net/jira/software/c/projects/ENG/boards/14955` |
+| **Sprint name** | `R137 - RBI Sprint 137/1` |
+| **Sprint ID** | `57582` |
+| **Project key** | `ENG` |
+| **Dates** | Mar 4 – Mar 17, 2026 |
+
+All sprint data pulled via Atlassian MCP must reference this sprint unless otherwise instructed.
+
+---
+
 ## Tech Stack
 
 | Layer | Technology |
@@ -207,7 +224,7 @@ When work is approved and merged:
 | **Memory MCP** | Shared knowledge graph across agents | All agents |
 
 Atlassian MCP is configured in `.mcp.json` (gitignored). Connection details:
-- `JIRA_URL` — `https://netskope.atlassian.net/jira`
+- `JIRA_URL` — `https://netskope.atlassian.net`
 - `CONFLUENCE_URL` — `https://netskope.atlassian.net/wiki`
 - `JIRA_USERNAME` / `CONFLUENCE_USERNAME` — `anag@netskope.com`
 - API tokens — set in `.mcp.json` (do not commit)
