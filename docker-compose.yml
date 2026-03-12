@@ -1,0 +1,48 @@
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-5173}:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend/app:/app/app
+      - retroai-db:/app/data
+    environment:
+      - DATABASE_PATH=/app/data/retroai.db
+      - JIRA_URL=${JIRA_URL}
+      - JIRA_USERNAME=${JIRA_USERNAME}
+      - JIRA_API_TOKEN=${JIRA_API_TOKEN}
+      - DEFAULT_BOARD_ID=${DEFAULT_BOARD_ID:-14955}
+      - DEFAULT_SPRINT_ID=${DEFAULT_SPRINT_ID:-57582}
+      - CORS_ORIGINS=["http://localhost:5173"]
+    # Note: atlassian-mcp uses stdio transport and cannot be reached via
+    # Docker networking. The backend calls JIRA REST API directly using
+    # JIRA_URL/JIRA_USERNAME/JIRA_API_TOKEN env vars.
+
+  atlassian-mcp:
+    image: ghcr.io/sooperset/mcp-atlassian:latest
+    environment:
+      - JIRA_URL=${JIRA_URL}
+      - JIRA_USERNAME=${JIRA_USERNAME}
+      - JIRA_API_TOKEN=${JIRA_API_TOKEN}
+    stdin_open: true
+    profiles:
+      - mcp
+
+volumes:
+  retroai-db:
