@@ -35,6 +35,35 @@ CREATE TABLE IF NOT EXISTS sprint_issues (
 
 CREATE INDEX IF NOT EXISTS idx_sprint_issues_sprint ON sprint_issues(sprint_id);
 CREATE INDEX IF NOT EXISTS idx_sprint_issues_status ON sprint_issues(status_category);
+
+CREATE TABLE IF NOT EXISTS retro_sessions (
+    id TEXT PRIMARY KEY,
+    sprint_id TEXT NOT NULL REFERENCES sprints(id),
+    name TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'draft',
+    created_at TEXT NOT NULL,
+    completed_at TEXT
+);
+
+CREATE TABLE IF NOT EXISTS retro_cards (
+    id TEXT PRIMARY KEY,
+    retro_id TEXT NOT NULL REFERENCES retro_sessions(id),
+    category TEXT NOT NULL,
+    content TEXT NOT NULL,
+    author_name TEXT,
+    votes INTEGER NOT NULL DEFAULT 0,
+    created_at TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_retro_cards_retro ON retro_cards(retro_id);
+
+CREATE TABLE IF NOT EXISTS card_votes (
+    id TEXT PRIMARY KEY,
+    card_id TEXT NOT NULL REFERENCES retro_cards(id),
+    voter_name TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    UNIQUE(card_id, voter_name)
+);
 """
 
 
