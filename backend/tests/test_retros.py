@@ -124,14 +124,14 @@ async def test_submit_card(client: AsyncClient, tmp_path: Any) -> None:
         resp = await client.post(
             f"/api/retros/{retro_id}/cards",
             json={
-                "category": "went_well",
+                "category": "victories",
                 "content": "CI pipeline was green all sprint",
                 "author_name": "Alice",
             },
         )
     assert resp.status_code == 201
     data = resp.json()
-    assert data["category"] == "went_well"
+    assert data["category"] == "victories"
     assert data["content"] == "CI pipeline was green all sprint"
     assert data["author_name"] == "Alice"
     assert data["votes"] == 0
@@ -146,7 +146,7 @@ async def test_submit_card_to_nonexistent_retro(
         resp = await client.post(
             "/api/retros/nonexistent/cards",
             json={
-                "category": "went_well",
+                "category": "victories",
                 "content": "Test",
                 "author_name": "Alice",
             },
@@ -191,7 +191,7 @@ async def test_vote_on_card(client: AsyncClient, tmp_path: Any) -> None:
 
         card_resp = await client.post(
             f"/api/retros/{retro_id}/cards",
-            json={"category": "to_improve", "content": "Deploy process", "author_name": "Alice"},
+            json={"category": "casualties", "content": "Deploy process", "author_name": "Alice"},
         )
         card_id = card_resp.json()["id"]
 
@@ -217,7 +217,7 @@ async def test_vote_dedup(client: AsyncClient, tmp_path: Any) -> None:
 
         card_resp = await client.post(
             f"/api/retros/{retro_id}/cards",
-            json={"category": "went_well", "content": "Great teamwork"},
+            json={"category": "victories", "content": "Great teamwork"},
         )
         card_id = card_resp.json()["id"]
 
@@ -249,7 +249,7 @@ async def test_multiple_voters(client: AsyncClient, tmp_path: Any) -> None:
 
         card_resp = await client.post(
             f"/api/retros/{retro_id}/cards",
-            json={"category": "to_improve", "content": "Standups too long"},
+            json={"category": "casualties", "content": "Standups too long"},
         )
         card_id = card_resp.json()["id"]
 
@@ -332,7 +332,7 @@ async def test_cannot_add_card_to_completed_retro(
 
         resp = await client.post(
             f"/api/retros/{retro_id}/cards",
-            json={"category": "went_well", "content": "Late card"},
+            json={"category": "victories", "content": "Late card"},
         )
     assert resp.status_code == 400
 
@@ -359,15 +359,15 @@ async def test_full_retro_flow(client: AsyncClient, tmp_path: Any) -> None:
         # 3. Submit cards
         card1 = await client.post(
             f"/api/retros/{retro_id}/cards",
-            json={"category": "went_well", "content": "CI was green", "author_name": "Alice"},
+            json={"category": "victories", "content": "CI was green", "author_name": "Alice"},
         )
         card2 = await client.post(
             f"/api/retros/{retro_id}/cards",
-            json={"category": "to_improve", "content": "Standups too long", "author_name": "Bob"},
+            json={"category": "casualties", "content": "Standups too long", "author_name": "Bob"},
         )
         card3 = await client.post(
             f"/api/retros/{retro_id}/cards",
-            json={"category": "action_item", "content": "Shorten standups to 10min"},
+            json={"category": "reconnaissance", "content": "Shorten standups to 10min"},
         )
         card1_id = card1.json()["id"]
         card2_id = card2.json()["id"]

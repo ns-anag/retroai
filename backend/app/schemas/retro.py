@@ -13,7 +13,7 @@ class UpdateRetroRequest(BaseModel):
 
 
 class CreateCardRequest(BaseModel):
-    category: str = Field(pattern=r"^(went_well|to_improve|action_item)$")
+    category: str = Field(pattern=r"^(victories|casualties|reconnaissance)$")
     content: str = Field(min_length=1, max_length=2000)
     author_name: str | None = None
 
